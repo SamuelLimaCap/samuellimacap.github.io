@@ -11,3 +11,14 @@ navToggle.addEventListener("click", () => {
     primaryNav.setAttribute("data-visible", false);
   }
 });
+
+//Smooth scroll on id anchors
+document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+  anchor.addEventListener("click", function (e) {
+    e.preventDefault();
+
+    document.querySelector(this.getAttribute("href")).scrollIntoView({
+      behavior: "smooth",
+    });
+  });
+});
