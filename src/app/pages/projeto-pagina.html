@@ -1,0 +1,93 @@
+@if (projeto(); as p) {
+  <section class="cena topo-projeto" style="background-image: url('imgs/bg-projetos.jpg')">
+    <div class="container">
+      <a class="voltar" routerLink="/" fragment="projetos">
+        <app-icone nome="voltar" [tamanho]="16" /> Voltar aos projetos
+      </a>
+
+      <span class="nivel">{{ p.tipo }}@if (p.ano) { · {{ p.ano }} }</span>
+      <h1>{{ p.nome }}</h1>
+      <p class="resumo">{{ p.resumo }}</p>
+
+      @if (p.links.length) {
+        <div class="links">
+          @for (l of p.links; track l.url) {
+            <a class="pixel-btn" [href]="l.url" target="_blank" rel="noopener">
+              {{ l.rotulo }} <app-icone nome="externo" [tamanho]="14" />
+            </a>
+          }
+        </div>
+      }
+    </div>
+  </section>
+
+  <div class="container conteudo">
+    <div class="detalhes">
+      <article class="pixel-box bloco">
+        <h2>Sobre o projeto</h2>
+        @for (d of p.descricao; track $index) {
+          <p>{{ d }}</p>
+        }
+      </article>
+
+      <aside class="lateral">
+        <div class="pixel-box bloco">
+          <h2>Destaques</h2>
+          <ul class="pixel-list">
+            @for (d of p.destaques; track d) {
+              <li>{{ d }}</li>
+            }
+          </ul>
+        </div>
+        <div class="pixel-box bloco">
+          <h2>Stack</h2>
+          <ul class="chips">
+            @for (s of p.stack; track s) {
+              <li class="chip">{{ s }}</li>
+            }
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <section class="galeria-secao" aria-labelledby="titulo-galeria">
+      <h2 id="titulo-galeria" class="galeria-titulo">
+        Prints <span>({{ p.prints.length }})</span>
+      </h2>
+
+      @if (p.prints.length) {
+        <ul class="galeria">
+          @for (print of p.prints; track print.arquivo; let i = $index) {
+            <li>
+              <button type="button" class="miniatura" (click)="printAberta.set(i)">
+                <img
+                  [src]="base() + print.arquivo + '-thumb.webp'"
+                  [alt]="print.legenda"
+                  loading="lazy"
+                  width="640"
+                  height="400"
+                />
+                <span class="mini-legenda">{{ print.legenda }}</span>
+              </button>
+            </li>
+          }
+        </ul>
+      } @else {
+        <div class="pixel-box sem-prints">
+          <p>{{ p.semPrintsMotivo ?? 'Ainda sem prints para este projeto.' }}</p>
+        </div>
+      }
+    </section>
+
+    <nav class="outros" aria-label="Outros projetos">
+      <a class="pixel-btn ghost" [routerLink]="['/projetos', anterior().slug]">
+        <app-icone nome="esquerda" [tamanho]="16" /> {{ anterior().nome }}
+      </a>
+      <a class="pixel-btn ghost" [routerLink]="['/projetos', proximo().slug]">
+        {{ proximo().nome }} <app-icone nome="direita" [tamanho]="16" />
+      </a>
+    </nav>
+  </div>
+
+  <app-lightbox [prints]="p.prints" [base]="base()" [(indice)]="printAberta" />
+}

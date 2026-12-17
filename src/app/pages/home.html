@@ -1,0 +1,203 @@
+<!-- NÍVEL 0: superfície -->
+<section id="inicio" class="cena hero" data-nome="Superfície" data-prof="0m">
+  <div class="container hero-grid">
+    <div class="foto-moldura">
+      <img [src]="perfil.foto" alt="Foto de {{ perfil.nome }}" width="300" height="300" />
+    </div>
+
+    <div class="hero-texto">
+      <p class="ola">&gt; Olá, eu sou<span class="cursor">_</span></p>
+      <h1>{{ perfil.nome }}</h1>
+      <p class="cargo">{{ perfil.titulo }}</p>
+      <p class="subcargo">{{ perfil.subtitulo }}</p>
+      <p class="local">{{ perfil.local }}</p>
+
+      <div class="acoes">
+        <a class="pixel-btn" routerLink="/" fragment="projetos">
+          Ver projetos <app-icone nome="seta" [tamanho]="16" />
+        </a>
+        <a class="pixel-btn alt" routerLink="/" fragment="contato">Contato</a>
+      </div>
+    </div>
+  </div>
+
+  <ul class="container numeros">
+    @for (n of perfil.numeros; track n.rotulo) {
+      <li class="pixel-box">
+        <strong>{{ n.valor }}</strong>
+        <span>{{ n.rotulo }}</span>
+      </li>
+    }
+  </ul>
+</section>
+
+<!-- NÍVEL 1: sobre e habilidades -->
+<section id="sobre" class="cena" style="background-image: url('imgs/bg-sobre.jpg')" data-nome="Entrada da mina" data-prof="-12m">
+  <div class="container">
+    <span class="nivel">NÍVEL 1 · ENTRADA DA MINA · -12m</span>
+    <h2 class="cena-titulo">Sobre <span>mim</span></h2>
+
+    <div class="sobre-grid">
+      <div class="pixel-box sobre-texto">
+        @for (p of perfil.resumo; track $index) {
+          <p>{{ p }}</p>
+        }
+        <p class="idiomas"><b>Idiomas:</b> {{ perfil.idiomas }}</p>
+      </div>
+
+      <div class="habilidades">
+        @for (g of habilidades; track g.titulo) {
+          <div class="pixel-box grupo">
+            <h3>{{ g.titulo }}</h3>
+            <ul class="chips">
+              @for (h of g.itens; track h) {
+                <li class="chip">{{ h }}</li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NÍVEL 2: experiência -->
+<section id="experiencia" class="cena" style="background-image: url('imgs/bg-trabalho.jpg')" data-nome="Galeria de trabalho" data-prof="-48m">
+  <div class="container">
+    <span class="nivel">NÍVEL 2 · GALERIA DE TRABALHO · -48m</span>
+    <h2 class="cena-titulo">Experiência <span>profissional</span></h2>
+
+    <ol class="linha-tempo">
+      @for (x of experiencias; track x.empresa) {
+        <li class="pixel-box exp">
+          <header class="exp-topo">
+            @if (x.logo) {
+              <img class="exp-logo" [src]="x.logo" [alt]="'Logo ' + x.empresa" width="64" height="64" />
+            } @else {
+              <span class="exp-logo exp-iniciais" aria-hidden="true">{{ x.empresa.charAt(0) }}</span>
+            }
+            <div>
+              <h3>{{ x.cargo }}</h3>
+              <p class="exp-empresa">{{ x.empresa }}</p>
+              <p class="exp-periodo">{{ x.periodo }}@if (x.local) { · {{ x.local }} }</p>
+            </div>
+          </header>
+
+          @if (x.subdestaques; as sub) {
+            <div class="sub">
+              <p class="sub-titulo">{{ sub.titulo }}</p>
+              <ul class="pixel-list">
+                @for (i of sub.itens; track i) {
+                  <li>{{ i }}</li>
+                }
+              </ul>
+            </div>
+          }
+
+          <ul class="pixel-list">
+            @for (d of x.destaques; track d) {
+              <li>{{ d }}</li>
+            }
+          </ul>
+
+          <ul class="chips stack">
+            @for (s of x.stack; track s) {
+              <li class="chip orange">{{ s }}</li>
+            }
+          </ul>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<!-- NÍVEL 3: projetos -->
+<section id="projetos" class="cena" style="background-image: url('imgs/bg-projetos.jpg')" data-nome="Câmara dos tesouros" data-prof="-120m">
+  <div class="container">
+    <span class="nivel">NÍVEL 3 · CÂMARA DOS TESOUROS · -120m</span>
+    <h2 class="cena-titulo">Projetos <span>e prints</span></h2>
+    <p class="intro">Clique num projeto para ver os detalhes e a galeria de prints.</p>
+
+    <div class="projetos-grid">
+      @for (p of projetos; track p.slug) {
+        <app-projeto-card [projeto]="p" />
+      }
+    </div>
+  </div>
+</section>
+
+<!-- NÍVEL 4: formação -->
+<section id="formacao" class="cena" style="background-image: url('imgs/bg-formacao.jpg')" data-nome="Biblioteca subterrânea" data-prof="-200m">
+  <div class="container">
+    <span class="nivel">NÍVEL 4 · BIBLIOTECA SUBTERRÂNEA · -200m</span>
+    <h2 class="cena-titulo">Formação <span>e cursos</span></h2>
+
+    <div class="formacao-grid">
+      <article class="pixel-box curso destaque">
+        <img [src]="graduacao.logo" alt="Logo do IFSP" width="96" height="96" />
+        <div>
+          <p class="curso-tag">Graduação</p>
+          <h3>{{ graduacao.nome }}</h3>
+          <p>{{ graduacao.instituicao }}</p>
+          <p class="curso-periodo">{{ graduacao.periodo }}</p>
+          @if (graduacao.link) {
+            <a [href]="graduacao.link" target="_blank" rel="noopener">
+              Ver certificado <app-icone nome="externo" [tamanho]="14" />
+            </a>
+          }
+        </div>
+      </article>
+
+      @for (c of cursos; track c.nome) {
+        <article class="pixel-box curso">
+          @if (c.logo) {
+            <img [src]="c.logo" [alt]="'Logo ' + c.instituicao" width="64" height="64" />
+          } @else {
+            <span class="curso-sem-logo" aria-hidden="true">{{ c.instituicao.charAt(0) }}</span>
+          }
+          <div>
+            <p class="curso-tag">Curso</p>
+            <h3>{{ c.nome }}</h3>
+            <p>{{ c.instituicao }}@if (c.periodo) { · {{ c.periodo }} }</p>
+            @if (c.link) {
+              <a [href]="c.link" target="_blank" rel="noopener">
+                Ver certificado <app-icone nome="externo" [tamanho]="14" />
+              </a>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- NÍVEL 5: contato -->
+<section id="contato" class="cena" style="background-image: url('imgs/bg-contato.jpg')" data-nome="Acampamento" data-prof="-256m">
+  <div class="container contato">
+    <span class="nivel">NÍVEL 5 · ACAMPAMENTO · -256m</span>
+    <h2 class="cena-titulo">Vamos <span>conversar?</span></h2>
+
+    <div class="pixel-box contato-box">
+      <p>Chegou até o fundo da mina. Se quiser falar sobre uma vaga ou um projeto, me chame:</p>
+      <a class="email" [href]="'mailto:' + perfil.email">
+        <app-icone nome="mail" [tamanho]="22" /> {{ perfil.email }}
+      </a>
+      <div class="acoes">
+        <a class="pixel-btn" [href]="perfil.linkedin" target="_blank" rel="noopener">
+          <app-icone nome="linkedin" [tamanho]="18" /> LinkedIn
+        </a>
+        <a class="pixel-btn alt" [href]="perfil.github" target="_blank" rel="noopener">
+          <app-icone nome="github" [tamanho]="18" /> GitHub
+        </a>
+        <a class="pixel-btn ghost" [href]="perfil.whatsapp" target="_blank" rel="noopener">
+          <app-icone nome="whatsapp" [tamanho]="18" /> WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<aside class="medidor" aria-hidden="true">
+  <span class="medidor-prof">{{ nivelAtual().prof }}</span>
+  <span class="medidor-nome">{{ nivelAtual().nome }}</span>
+</aside>
