@@ -1,0 +1,148 @@
+.topo-projeto {
+  padding-top: calc(var(--header-h) + 48px);
+  padding-bottom: 70px;
+}
+
+.voltar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 26px;
+  font-family: var(--font-term);
+  font-size: 22px;
+  text-shadow: 2px 2px 0 var(--ink);
+}
+
+h1 {
+  font-size: clamp(32px, 5.5vw, 56px);
+  font-weight: 700;
+  color: var(--yellow);
+  text-shadow:
+    3px 3px 0 var(--orange-2),
+    6px 6px 0 var(--ink);
+  margin-bottom: 20px;
+}
+
+.resumo {
+  max-width: 760px;
+  font-family: var(--font-term);
+  font-size: 24px;
+  line-height: 1.25;
+  text-shadow: 2px 2px 0 var(--ink);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 26px;
+}
+
+.conteudo {
+  padding-block: 20px 90px;
+}
+
+.detalhes {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.lateral {
+  display: grid;
+  gap: 24px;
+}
+
+.bloco {
+  padding: 24px;
+}
+
+.bloco h2 {
+  font-size: 18px;
+  color: var(--orange);
+  margin-bottom: 16px;
+}
+
+.galeria-secao {
+  margin-top: 56px;
+}
+
+.galeria-titulo {
+  font-size: clamp(24px, 3.4vw, 32px);
+  text-shadow: 3px 3px 0 var(--ink);
+  margin-bottom: 24px;
+}
+
+.galeria-titulo span {
+  color: var(--orange);
+}
+
+.galeria {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.miniatura {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 0;
+  text-align: left;
+  color: var(--text);
+  background: var(--panel-solid);
+  border: 3px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+  cursor: zoom-in;
+  transition:
+    transform 0.12s steps(2),
+    box-shadow 0.12s steps(2);
+}
+
+.miniatura:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 8px 8px 0 var(--orange);
+}
+
+.miniatura img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  border-bottom: 3px solid var(--ink);
+}
+
+.mini-legenda {
+  padding: 10px 12px;
+  font-family: var(--font-term);
+  font-size: 19px;
+  line-height: 1.15;
+}
+
+.sem-prints {
+  padding: 28px;
+  font-family: var(--font-term);
+  font-size: 22px;
+  color: var(--muted);
+}
+
+.sem-prints p {
+  margin: 0;
+}
+
+.outros {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 56px;
+}
+
+@media (max-width: 860px) {
+  .detalhes {
+    grid-template-columns: 1fr;
+  }
+}
